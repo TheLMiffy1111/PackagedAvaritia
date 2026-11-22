@@ -2,8 +2,9 @@ package thelm.packagedavaritia.variant;
 
 public enum AvaritiaVariant {
 
-	MORPH("Avaritia 1.1x", "PackagedAvaritia:1.1x", "morph.avaritia.Avaritia"),
-	UNIVERSAL("Avaritia Universal", "PackagedAvaritia:Universal", "avaritia.Avaritia"),
+	MORPH("Avaritia 1.1x", "PackagedAvaritia:Origin", "morph.avaritia.Avaritia"),
+	UNIVERSAL("Avaritia Universal", "PackagedAvaritia:Universal", "remby.avaritia.Avaritia"),
+	UNIVERSAL_OLD("Avaritia Universal", "PackagedAvaritia:Universal", "avaritia.Avaritia"),
 	RE("Re:Avaritia", "PackagedAvaritia:Re", "nova.committee.avaritia.Avaritia"),
 	//ENDLESS("Avaritia Endless", "PackagedAvaritia:Endless", "com.yuo.endless.Endless"),
 
