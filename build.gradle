@@ -29,6 +29,7 @@ repositories {
 			}
 		}
 		filter {
+			includeGroup "net.mezzdev.config"
 			includeGroup "mezz.jei"
 			includeGroup "vazkii.patchouli"
 		}
@@ -77,13 +78,13 @@ repositories {
 }
 
 def mcVersion = "1.12.2"
-def modName = "PackagedAvaritia"
+def modName = "PackagedAvaritia-Origin"
 def modId = "packagedavaritia"
 def specVersion = "1"
 def vendor = "thelm"
 
 group = "thelm.packagedavaritia"
-version = "1.0.3.25"
+version = "1.0.3.26"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -127,7 +128,7 @@ dependencies {
 	legacyForge "net.minecraftforge:forge:1.12.2-14.23.5.2864"
 
 	// Dependencies
-	modImplementation "thelm.packagedauto:PackagedAuto-1.12.2:1.0.24.73"
+	modImplementation "thelm.packagedauto:PackagedAuto-1.12.2:1.0.24.74"
 	modImplementation "codechicken:CodeChickenLib:1.12.2-3.2.3.358:universal"
 	modImplementation("morph.avaritia:Avaritia:1.12.2-3.3.0.37:universal") {transitive = false}
 	modImplementation "mezz.jei:jei_1.12.2:4.16.1.1013"
@@ -208,7 +209,7 @@ publishMods {
 
 	curseforge {
 		accessToken = providers.gradleProperty("curseforge.token")
-		projectId = "308383"
+		projectId = "1822090"
 		minecraftVersions.add(mcVersion)
 		client = true
 		server = true
@@ -218,7 +219,7 @@ publishMods {
 
 	modrinth {
 		accessToken = providers.gradleProperty("modrinth.token")
-		projectId = "aA94MQL4"
+		projectId = "cPyRQt4Q"
 		minecraftVersions.add(mcVersion)
 		environment = CLIENT_AND_SERVER
 		requires "packagedauto"
