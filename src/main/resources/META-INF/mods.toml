@@ -1,7 +1,7 @@
 modLoader = "javafml"
 loaderVersion = "[40,)"
 license = "MIT"
-issueTrackerURL = "https://github.com/TheLMiffy1111/PackagedAvaritia/issues"
+issueTrackerURL = "https://github.com/TheLMiffy1111/PackagedAvaritia-Endless/issues"
 
 [[mods]]
 	modId = "packagedavaritia"
@@ -10,7 +10,7 @@ issueTrackerURL = "https://github.com/TheLMiffy1111/PackagedAvaritia/issues"
 	description = "A PackagedAuto addon that adds Avaritia autocrafting."
 	logoFile = "packagedavaritia.logo.png"
 	authors = "TheLMiffy1111"
-	displayURL = "https://www.curseforge.com/minecraft/mc-mods/packagedavaritia"
+	displayURL = "https://www.curseforge.com/minecraft/mc-mods/packagedavaritia-endless"
 
 [[dependencies.packagedavaritia]]
 	modId = "forge"
