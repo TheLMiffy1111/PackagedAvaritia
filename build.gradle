@@ -39,6 +39,7 @@ repositories {
 			}
 		}
 		filter {
+			includeGroup "net.mezzdev.config"
 			includeGroup "mezz.jei"
 			includeGroup "vazkii.patchouli"
 		}
@@ -73,7 +74,7 @@ def specVersion = "2"
 def vendor = "thelm"
 
 group = "thelm.packagedavaritia"
-version = "2.1.1.9"
+version = "2.1.1.10"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -115,9 +116,10 @@ dependencies {
 	forge "net.minecraftforge:forge:1.19.2-43.5.2"
 
 	// Dependencies
-	modImplementation "thelm.packagedauto:PackagedAuto-1.19.2:3.2.18.56"
+	modImplementation "thelm.packagedauto:PackagedAuto-1.19.2:3.2.18.57"
 	modImplementation "curse.maven:re-avaritia-623969:4864671"
-	modImplementation("mezz.jei:jei-1.19.2-forge:11.8.1.1034") {transitive = false}
+	modImplementation("net.mezzdev.config:mezz_config-1.19.2-forge:0.7.1") {transitive = false}
+	modImplementation("mezz.jei:jei-1.19.2-forge:11.81.0.1103") {transitive = false}
 	modImplementation "appeng:appliedenergistics2-forge:12.9.12"
 	modImplementation "vazkii.patchouli:Patchouli:1.19.2-77"
 
@@ -188,7 +190,7 @@ publishing {
 
 publishMods {
 	file = remapJar.archiveFile
-	version = displayName = "${mcVersion}-Re-${project.version}"
+	version = displayName = "${mcVersion}-${project.version}"
 	changelog = file("changelog.md").text
 	type = BETA
 	modLoaders.add("forge")
@@ -196,21 +198,23 @@ publishMods {
 
 	curseforge {
 		accessToken = providers.gradleProperty("curseforge.token")
-		projectId = "308383"
+		projectId = "1822184"
 		minecraftVersions.add(mcVersion)
 		client = true
 		server = true
 		requires "packagedauto", "re-avaritia"
 		optional "applied-energistics-2"
-		incompatible "avaritia-universal", "avaritia-lite", "avaritia-reset-version"
+		incompatible "avaritia-universal", "avaritia-lite"
+		incompatible "packagedavaritia-universal"
 	}
 
 	modrinth {
 		accessToken = providers.gradleProperty("modrinth.token")
-		projectId = "aA94MQL4"
+		projectId = "WaWr3nBc"
 		minecraftVersions.add(mcVersion)
 		environment = CLIENT_AND_SERVER
 		requires "packagedauto", "re-avaritia"
 		optional "ae2"
+		incompatible "packagedavaritia-universal"
 	}
 }
