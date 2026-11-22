@@ -1,2 +1,2 @@
-Add Avaritia variant check  
-Adjust textures  
+Split project  
+Update Avaritia Universal  

@@ -39,6 +39,7 @@ repositories {
 			}
 		}
 		filter {
+			includeGroup "net.mezzdev.config"
 			includeGroup "mezz.jei"
 			includeGroup "vazkii.patchouli"
 		}
@@ -73,7 +74,7 @@ def specVersion = "2"
 def vendor = "thelm"
 
 group = "thelm.packagedavaritia"
-version = "2.2.1.1"
+version = "2.2.1.2"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -112,12 +113,13 @@ dependencies {
 		officialMojangMappings()
 		parchment "org.parchmentmc.data:parchment-1.20.1:2023.09.03@zip"
 	}
-	forge "net.minecraftforge:forge:1.20.1-47.4.23"
+	forge "net.minecraftforge:forge:1.20.1-47.4.28"
 
 	// Dependencies
-	modImplementation "thelm.packagedauto:PackagedAuto-1.20.1:3.4.15.46"
+	modImplementation "thelm.packagedauto:PackagedAuto-1.20.1:3.4.15.47"
 	modImplementation "curse.maven:avaritianeo-1083158:8442251"
-	modImplementation("mezz.jei:jei-1.20.1-forge:15.49.0.193") {transitive = false}
+	modImplementation("net.mezzdev.config:mezz_config-1.20.1-forge:0.7.1") {transitive = false}
+	modImplementation("mezz.jei:jei-1.20.1-forge:15.75.0.244") {transitive = false}
 	modImplementation "org.appliedenergistics:guideme:20.1.15"
 	modImplementation "appeng:appliedenergistics2-forge:15.4.10"
 	modImplementation "vazkii.patchouli:Patchouli:1.20.1-85-FORGE"
@@ -188,7 +190,7 @@ publishing {
 
 publishMods {
 	file = remapJar.archiveFile
-	version = displayName = "${mcVersion}-Neo-${project.version}"
+	version = displayName = "${mcVersion}-${project.version}"
 	changelog = file("changelog.md").text
 	type = BETA
 	modLoaders.addAll("forge", "neoforge")
@@ -196,22 +198,24 @@ publishMods {
 
 	curseforge {
 		accessToken = providers.gradleProperty("curseforge.token")
-		projectId = "308383"
+		projectId = "1822203"
 		minecraftVersions.add(mcVersion)
 		client = true
 		server = true
 		requires "packagedauto", "avaritianeo"
 		optional "applied-energistics-2"
-		incompatible "avaritia-universal", "re-avaritia", "avaritiareborn", "avaritia-lite", "avaritia-continued", "avaritia-reset-version"
+		incompatible "avaritia-universal", "re-avaritia", "avaritiareborn", "avaritia-lite", "avaritia-continued"
+		incompatible "packagedavaritia-universal", "packagedavaritia-re", "packagedavaritia-endless"
 	}
 
 	modrinth {
 		accessToken = providers.gradleProperty("modrinth.token")
-		projectId = "aA94MQL4"
+		projectId = "BBuKrLDW"
 		minecraftVersions.add(mcVersion)
 		environment = CLIENT_AND_SERVER
 		requires "packagedauto", "avaritianeo"
 		optional "ae2"
 		incompatible "re-avaritia", "neo-avaritia"
+		incompatible "packagedavaritia-universal", "packagedavaritia-re", "packagedavaritia-endless"
 	}
 }
