@@ -39,6 +39,7 @@ repositories {
 			}
 		}
 		filter {
+			includeGroup "net.mezzdev.config"
 			includeGroup "mezz.jei"
 			includeGroup "vazkii.patchouli"
 		}
@@ -73,7 +74,7 @@ def specVersion = "2"
 def vendor = "thelm"
 
 group = "thelm.packagedavaritia"
-version = "2.N.1.12"
+version = "2.N.1.13"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -120,7 +121,7 @@ dependencies {
 	forge "net.minecraftforge:forge:1.16.5-36.2.42"
 
 	// Dependencies
-	modImplementation "thelm.packagedauto:PackagedAuto-1.16.5:2.0.16.61"
+	modImplementation "thelm.packagedauto:PackagedAuto-1.16.5:2.0.16.62"
 	modImplementation "curse.maven:avaritia-endless-624491:6733564"
 	modImplementation "mezz.jei:jei-1.16.5:7.8.0.1013"
 	modImplementation "appeng:appliedenergistics2:8.4.7"
@@ -191,7 +192,7 @@ publishing {
 
 publishMods {
 	file = remapJar.archiveFile
-	version = displayName = "${mcVersion}-Endless-${project.version}"
+	version = displayName = "${mcVersion}-${project.version}"
 	changelog = file("changelog.md").text
 	type = BETA
 	modLoaders.add("forge")
@@ -199,20 +200,22 @@ publishMods {
 
 	curseforge {
 		accessToken = providers.gradleProperty("curseforge.token")
-		projectId = "308383"
+		projectId = "1822175"
 		minecraftVersions.add(mcVersion)
 		client = true
 		server = true
 		requires "packagedauto", "avaritia-endless"
 		optional "applied-energistics-2"
+		incompatible "packagedavaritia-universal"
 	}
 
 	modrinth {
 		accessToken = providers.gradleProperty("modrinth.token")
-		projectId = "aA94MQL4"
+		projectId = "oVAAxrVl"
 		minecraftVersions.add(mcVersion)
 		environment = CLIENT_AND_SERVER
 		requires "packagedauto"
 		optional "ae2"
+		incompatible "packagedavaritia-universal"
 	}
 }
