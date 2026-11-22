@@ -1,16 +1,16 @@
 modLoader = "javafml"
 loaderVersion = "[2,)"
 license = "MIT"
-issueTrackerURL = "https://github.com/TheLMiffy1111/PackagedAvaritia/issues"
+issueTrackerURL = "https://github.com/TheLMiffy1111/PackagedAvaritia-Neo/issues"
 
 [[mods]]
 	modId = "packagedavaritia"
 	version = "0@VERSION@"
 	displayName = "PackagedAvaritia:Neo"
-	description = "A PackagedAuto addon that adds Avaritia autocrafting."
+	description = "A PackagedAuto addon that adds AvaritiaNeo autocrafting."
 	logoFile = "packagedavaritia.logo.png"
 	authors = "TheLMiffy1111"
-	displayURL = "https://www.curseforge.com/minecraft/mc-mods/packagedavaritia"
+	displayURL = "https://www.curseforge.com/minecraft/mc-mods/packagedavaritia-neo"
 
 [[dependencies.packagedavaritia]]
 	modId = "neoforge"

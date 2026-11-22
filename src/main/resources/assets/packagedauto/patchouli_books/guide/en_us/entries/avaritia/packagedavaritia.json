@@ -1,11 +1,11 @@
 {
-	"name": "PackagedAvaritia",
+	"name": "PackagedAvaritia:Neo",
 	"category": "packagedauto:recipe",
 	"icon": "packagedavaritia:extreme_crafter",
 	"pages": [
 		{
 			"type": "patchouli:text",
-			"text": "$(#822)PackagedAvaritia/$ adds recipe types for $(#822)Avaritia/$ recipes to $(#822)PackagedAuto/$."
+			"text": "$(#822)PackagedAvaritia:Neo/$ adds recipe types for $(#822)AvaritiaNeo/$ recipes to $(#822)PackagedAuto/$."
 		}
 	],
 	"read_by_default": true,

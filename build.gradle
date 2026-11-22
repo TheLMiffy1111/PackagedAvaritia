@@ -39,6 +39,7 @@ repositories {
 			}
 		}
 		filter {
+			includeGroup "net.mezzdev.config"
 			includeGroup "mezz.jei"
 			includeGroup "vazkii.patchouli"
 		}
@@ -73,7 +74,7 @@ def specVersion = "3"
 def vendor = "thelm"
 
 group = "thelm.packagedavaritia"
-version = "3.0.1.5"
+version = "3.0.1.6"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -112,12 +113,13 @@ dependencies {
 		officialMojangMappings()
 		parchment "org.parchmentmc.data:parchment-1.21.1:2024.11.17@zip"
 	}
-	neoForge "net.neoforged:neoforge:21.1.249"
+	neoForge "net.neoforged:neoforge:21.1.268"
 
 	// Dependencies
-	implementation "thelm.packagedauto:PackagedAuto-1.21.1:4.0.8.21"
+	implementation "thelm.packagedauto:PackagedAuto-1.21.1:4.0.8.22"
 	implementation "curse.maven:avaritianeo-1083158:6578033"
-	implementation("mezz.jei:jei-1.21.1-neoforge:19.44.0.405") {transitive = false}
+	implementation("net.mezzdev.config:mezz_config-1.21.1-neoforge:0.7.1") {transitive = false}
+	implementation("mezz.jei:jei-1.21.1-neoforge:19.76.1.484") {transitive = false}
 	implementation "org.appliedenergistics:appliedenergistics2:19.2.17"
 	implementation "curse.maven:ae2-jei-integration-1074338:7727898"
 	implementation "vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE"
@@ -187,7 +189,7 @@ publishing {
 
 publishMods {
 	file = remapJar.archiveFile
-	version = displayName = "${mcVersion}-Neo-${project.version}"
+	version = displayName = "${mcVersion}-${project.version}"
 	changelog = file("changelog.md").text
 	type = BETA
 	modLoaders.add("neoforge")
@@ -195,22 +197,24 @@ publishMods {
 
 	curseforge {
 		accessToken = providers.gradleProperty("curseforge.token")
-		projectId = "308383"
+		projectId = "1822203"
 		minecraftVersions.add(mcVersion)
 		client = true
 		server = true
 		requires "packagedauto", "avaritianeo"
 		optional "applied-energistics-2"
 		incompatible "re-avaritia", "avaritia-x", "avaritia-lite"
+		incompatible "packagedavaritia-re"
 	}
 
 	modrinth {
 		accessToken = providers.gradleProperty("modrinth.token")
-		projectId = "aA94MQL4"
+		projectId = "BBuKrLDW"
 		minecraftVersions.add(mcVersion)
 		environment = CLIENT_AND_SERVER
 		requires "packagedauto", "avaritianeo"
 		optional "ae2"
 		incompatible "re-avaritia"
+		incompatible "packagedavaritia-re"
 	}
 }
