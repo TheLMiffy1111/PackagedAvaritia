@@ -2,7 +2,8 @@ package thelm.packagedavaritia.variant;
 
 public enum AvaritiaVariant {
 
-	UNIVERSAL("Avaritia Universal", "PackagedAvaritia:Universal", "avaritia.Avaritia"),
+	UNIVERSAL("Avaritia Universal", "PackagedAvaritia:Universal", "remby.avaritia.Avaritia"),
+	UNIVERSAL_OLD("Avaritia Universal", "PackagedAvaritia:Universal", "avaritia.Avaritia"),
 	//ENDLESS("Avaritia Endless", "PackagedAvaritia:Endless", "com.yuo.endless.Endless"),
 
 	LITE("Avaritia Lite", null, "net.bullfighter.avaritia.AvaritiaMod"),

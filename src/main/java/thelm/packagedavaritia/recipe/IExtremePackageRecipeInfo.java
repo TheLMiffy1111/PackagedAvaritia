@@ -3,9 +3,9 @@ package thelm.packagedavaritia.recipe;
 import java.util.Collections;
 import java.util.List;
 
-import avaritia.recipe.ITableRecipe;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
+import remby.avaritia.recipe.ITableRecipe;
 import thelm.packagedauto.api.IPackageRecipeInfo;
 
 public interface IExtremePackageRecipeInfo extends IPackageRecipeInfo {
