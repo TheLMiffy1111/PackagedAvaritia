@@ -1,5 +1,5 @@
 plugins {
-	id "com.crystaelix.loom" version "1.17-SNAPSHOT"
+	id "com.crystaelix.loom-no-remap" version "1.17-SNAPSHOT"
 	id "eclipse"
 	id "idea"
 	id "maven-publish"
@@ -61,20 +61,19 @@ repositories {
 			}
 		}
 		filter {
-			includeGroup "appeng"
 			includeGroup "mekanism"
 		}
 	}
 }
 
-def mcVersion = "1.21.1"
+def mcVersion = "26.1.2"
 def modName = "PackagedAvaritia-Re"
 def modId = "packagedavaritia"
-def specVersion = "3"
+def specVersion = "4"
 def vendor = "thelm"
 
 group = "thelm.packagedavaritia"
-version = "3.0.1.6"
+version = "4.0.0.0"
 
 def archivesName = "${modName}-${mcVersion}"
 base.archivesName = archivesName
@@ -85,7 +84,7 @@ sourceSets {
 
 java {
 	toolchain {
-		languageVersion = JavaLanguageVersion.of(21)
+		languageVersion = JavaLanguageVersion.of(25)
 		vendor = JvmVendorSpec.AZUL
 	}
 	withSourcesJar()
@@ -108,30 +107,26 @@ loom {
 
 dependencies {
 	// Minecraft
-	minecraft "com.mojang:minecraft:1.21.1"
-	mappings loom.layered {
-		officialMojangMappings()
-		parchment "org.parchmentmc.data:parchment-1.21.1:2024.11.17@zip"
-	}
-	neoForge "net.neoforged:neoforge:21.1.268"
+	minecraft "com.mojang:minecraft:26.1.2"
+	neoForge "net.neoforged:neoforge:26.1.2.130"
 
 	// Dependencies
-	implementation "thelm.packagedauto:PackagedAuto-1.21.1:4.0.8.22"
-	implementation "curse.maven:re-avaritia-623969:8498772"
-	implementation("net.mezzdev.config:mezz_config-1.21.1-neoforge:0.7.1") {transitive = false}
-	implementation("mezz.jei:jei-1.21.1-neoforge:19.76.1.484") {transitive = false}
-	implementation "org.appliedenergistics:appliedenergistics2:19.2.17"
-	implementation "curse.maven:ae2-jei-integration-1074338:7727898"
-	implementation "vazkii.patchouli:Patchouli:1.21.1-93-NEOFORGE"
+	implementation "thelm.packagedauto:PackagedAuto-26.1.2:5.0.0.0"
+	implementation "curse.maven:re-avaritia-623969:10105993"
+	implementation("net.mezzdev.config:mezz_config-26.1.2-neoforge:0.7.1") {transitive = false}
+	implementation("mezz.jei:jei-26.1.2-neoforge:29.54.0.123") {transitive = false}
+	implementation "org.appliedenergistics:guideme:26.1.17-beta"
+	implementation "org.appliedenergistics:appliedenergistics2:26.1.13-beta"
+	implementation "vazkii.patchouli:patchouli-neoforge:26.1-94"
 
 	// Testing
-	implementation "mekanism:Mekanism:1.21.1-10.7.19.85"
-	implementation "curse.maven:applied-mekanistics-574300:7096962"
+	implementation "curse.maven:mekanism-version-locked-1713956:9267959"
+	implementation "curse.maven:applied-mekanistics-version-locked-1742374:9153209"
 
 	// Performance
-	implementation "curse.maven:yeetusexperimentus-635427:5444189"
-	implementation "curse.maven:modernfix-790626:8774737"
-	implementation "curse.maven:ferritecore-429235:7524151"
+	implementation "curse.maven:yeetusexperimentus-635427:7830957"
+	implementation "curse.maven:modernfix-790626:8774761"
+	implementation "curse.maven:ferritecore-429235:7806039"
 }
 
 def replacements = [
@@ -172,7 +167,7 @@ publishing {
 	publications {
 		register("mavenJava", MavenPublication) {
 			artifactId = archivesName
-			artifact remapJar
+			artifact jar
 			artifact sourcesJar
 		}
 	}
@@ -188,7 +183,7 @@ publishing {
 }
 
 publishMods {
-	file = remapJar.archiveFile
+	file = jar.archiveFile
 	version = displayName = "${mcVersion}-${project.version}"
 	changelog = file("changelog.md").text
 	type = BETA
@@ -203,8 +198,6 @@ publishMods {
 		server = true
 		requires "packagedauto", "re-avaritia"
 		optional "applied-energistics-2"
-		incompatible "avaritianeo", "avaritia-x", "avaritia-lite"
-		incompatible "packagedavaritia-neo"
 	}
 
 	modrinth {
@@ -214,7 +207,5 @@ publishMods {
 		environment = CLIENT_AND_SERVER
 		requires "packagedauto", "re-avaritia"
 		optional "ae2"
-		incompatible "avaritianeo"
-		incompatible "packagedavaritia-neo"
 	}
 }

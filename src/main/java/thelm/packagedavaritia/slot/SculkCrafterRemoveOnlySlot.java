@@ -2,16 +2,16 @@ package thelm.packagedavaritia.slot;
 
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import thelm.packagedavaritia.block.entity.SculkCrafterBlockEntity;
 
 //Code from CoFHCore
-public class SculkCrafterRemoveOnlySlot extends SlotItemHandler {
+public class SculkCrafterRemoveOnlySlot extends ResourceHandlerSlot {
 
 	public final SculkCrafterBlockEntity blockEntity;
 
 	public SculkCrafterRemoveOnlySlot(SculkCrafterBlockEntity blockEntity, int index, int x, int y) {
-		super(blockEntity.getItemHandler(), index, x, y);
+		super(blockEntity.getItemHandler(), blockEntity.getItemHandler(), index, x, y);
 		this.blockEntity = blockEntity;
 	}
 

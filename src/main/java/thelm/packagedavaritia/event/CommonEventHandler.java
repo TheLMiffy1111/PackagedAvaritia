@@ -62,15 +62,15 @@ public class CommonEventHandler {
 
 	@SubscribeEvent
 	public void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
-		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PackagedAvaritiaBlockEntities.SCULK_CRAFTER.get(), BaseBlockEntity::getItemHandler);
-		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PackagedAvaritiaBlockEntities.NETHER_CRAFTER.get(), BaseBlockEntity::getItemHandler);
-		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PackagedAvaritiaBlockEntities.END_CRAFTER.get(), BaseBlockEntity::getItemHandler);
-		event.registerBlockEntity(Capabilities.ItemHandler.BLOCK, PackagedAvaritiaBlockEntities.EXTREME_CRAFTER.get(), BaseBlockEntity::getItemHandler);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PackagedAvaritiaBlockEntities.SCULK_CRAFTER.get(), BaseBlockEntity::getItemHandler);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PackagedAvaritiaBlockEntities.NETHER_CRAFTER.get(), BaseBlockEntity::getItemHandler);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PackagedAvaritiaBlockEntities.END_CRAFTER.get(), BaseBlockEntity::getItemHandler);
+		event.registerBlockEntity(Capabilities.Item.BLOCK, PackagedAvaritiaBlockEntities.EXTREME_CRAFTER.get(), BaseBlockEntity::getItemHandler);
 
-		event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, PackagedAvaritiaBlockEntities.SCULK_CRAFTER.get(), BaseBlockEntity::getEnergyStorage);
-		event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, PackagedAvaritiaBlockEntities.NETHER_CRAFTER.get(), BaseBlockEntity::getEnergyStorage);
-		event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, PackagedAvaritiaBlockEntities.END_CRAFTER.get(), BaseBlockEntity::getEnergyStorage);
-		event.registerBlockEntity(Capabilities.EnergyStorage.BLOCK, PackagedAvaritiaBlockEntities.EXTREME_CRAFTER.get(), BaseBlockEntity::getEnergyStorage);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, PackagedAvaritiaBlockEntities.SCULK_CRAFTER.get(), BaseBlockEntity::getEnergyStorage);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, PackagedAvaritiaBlockEntities.NETHER_CRAFTER.get(), BaseBlockEntity::getEnergyStorage);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, PackagedAvaritiaBlockEntities.END_CRAFTER.get(), BaseBlockEntity::getEnergyStorage);
+		event.registerBlockEntity(Capabilities.Energy.BLOCK, PackagedAvaritiaBlockEntities.EXTREME_CRAFTER.get(), BaseBlockEntity::getEnergyStorage);
 	}
 
 	@SubscribeEvent

@@ -14,12 +14,13 @@ import committee.nova.mods.avaritia.init.registry.ModRecipeTypes;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.level.Level;
 import thelm.packagedauto.api.IPackagePattern;
@@ -30,37 +31,37 @@ import thelm.packagedauto.util.PackagePattern;
 public class NetherPackageRecipeInfo implements ITablePackageRecipeInfo {
 
 	public static final MapCodec<NetherPackageRecipeInfo> MAP_CODEC = RecordCodecBuilder.mapCodec(instance->instance.group(
-			ResourceLocation.CODEC.fieldOf("id").forGetter(NetherPackageRecipeInfo::getRecipeId),
+			Identifier.CODEC.fieldOf("id").forGetter(NetherPackageRecipeInfo::getRecipeId),
 			Codec.INT.fieldOf("width").forGetter(NetherPackageRecipeInfo::getMatrixWidth),
 			Codec.INT.fieldOf("height").forGetter(NetherPackageRecipeInfo::getMatrixHeight),
 			ItemStack.OPTIONAL_CODEC.orElse(ItemStack.EMPTY).sizeLimitedListOf(25).fieldOf("input").forGetter(NetherPackageRecipeInfo::getMatrixAsList)).
 			apply(instance, NetherPackageRecipeInfo::new));
 	public static final Codec<NetherPackageRecipeInfo> CODEC = MAP_CODEC.codec();
 	public static final StreamCodec<RegistryFriendlyByteBuf, NetherPackageRecipeInfo> STREAM_CODEC = StreamCodec.composite(
-			ResourceLocation.STREAM_CODEC, NetherPackageRecipeInfo::getRecipeId,
+			Identifier.STREAM_CODEC, NetherPackageRecipeInfo::getRecipeId,
 			ByteBufCodecs.INT, NetherPackageRecipeInfo::getMatrixWidth,
 			ByteBufCodecs.INT, NetherPackageRecipeInfo::getMatrixHeight,
 			ItemStack.OPTIONAL_LIST_STREAM_CODEC, NetherPackageRecipeInfo::getMatrixAsList,
 			NetherPackageRecipeInfo::new);
 
-	private final ResourceLocation id;
+	private final Identifier id;
 	private final ITierCraftingRecipe recipe;
 	private final List<ItemStack> input;
 	private final TierInput matrix;
 	private final ItemStack output;
 	private final List<IPackagePattern> patterns = new ArrayList<>();
 
-	public NetherPackageRecipeInfo(ResourceLocation id, int width, int height, List<ItemStack> matrixSer) {
+	public NetherPackageRecipeInfo(Identifier id, int width, int height, List<ItemStack> matrixSer) {
 		this.id = id;
 		matrix = TierInput.of(width, height, matrixSer, 2);
 		input = MiscHelper.INSTANCE.condenseStacks(matrix.items());
 		for(int i = 0; i*9 < input.size(); ++i) {
 			patterns.add(new PackagePattern(this, i));
 		}
-		Recipe<?> recipeSer = MiscHelper.INSTANCE.getRecipeManager().byKey(id).map(RecipeHolder::value).orElse(null);
-		if(recipeSer instanceof ITierCraftingRecipe tableRecipe) {
+		RecipeHolder<?> recipeHolder = MiscHelper.INSTANCE.getRecipeMap().byKey(ResourceKey.create(Registries.RECIPE, id));
+		if(recipeHolder != null && recipeHolder.value() instanceof ITierCraftingRecipe tableRecipe) {
 			recipe = tableRecipe;
-			output = recipe.assemble(matrix, MiscHelper.INSTANCE.getRegistryAccess()).copy();
+			output = recipe.assemble(matrix).copy();
 		}
 		else {
 			recipe = null;
@@ -77,11 +78,11 @@ public class NetherPackageRecipeInfo implements ITablePackageRecipeInfo {
 			matrixList.set(i, toSet.copy());
 		}
 		matrix = TierInput.of(5, 5, matrixList, 2);
-		RecipeHolder<ITierCraftingRecipe> recipeHolder = MiscHelper.INSTANCE.getRecipeManager().getRecipeFor(ModRecipeTypes.CRAFTING_TABLE_RECIPE.get(), matrix, level).orElse(null);
+		RecipeHolder<ITierCraftingRecipe> recipeHolder = MiscHelper.INSTANCE.getRecipeMap().getRecipesFor(ModRecipeTypes.CRAFTING_TABLE_RECIPE.get(), matrix, level).findFirst().orElse(null);
 		if(recipeHolder != null) {
-			id = recipeHolder.id();
+			id = recipeHolder.id().identifier();
 			recipe = recipeHolder.value();
-			output = recipe.assemble(matrix, level.registryAccess()).copy();
+			output = recipe.assemble(matrix).copy();
 		}
 		else {
 			id = null;
@@ -129,7 +130,7 @@ public class NetherPackageRecipeInfo implements ITablePackageRecipeInfo {
 		return recipe;
 	}
 
-	public ResourceLocation getRecipeId() {
+	public Identifier getRecipeId() {
 		return id;
 	}
 

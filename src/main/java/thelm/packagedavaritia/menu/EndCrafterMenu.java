@@ -1,7 +1,7 @@
 package thelm.packagedavaritia.menu;
 
 import net.minecraft.world.entity.player.Inventory;
-import net.neoforged.neoforge.items.SlotItemHandler;
+import net.neoforged.neoforge.transfer.item.ResourceHandlerSlot;
 import thelm.packagedauto.menu.BaseMenu;
 import thelm.packagedauto.slot.RemoveOnlySlot;
 import thelm.packagedavaritia.block.entity.EndCrafterBlockEntity;
@@ -11,13 +11,13 @@ public class EndCrafterMenu extends BaseMenu<EndCrafterBlockEntity> {
 
 	public EndCrafterMenu(int windowId, Inventory inventory, EndCrafterBlockEntity blockEntity) {
 		super(PackagedAvaritiaMenus.END_CRAFTER.get(), windowId, inventory, blockEntity);
-		addSlot(new SlotItemHandler(itemHandler, 50, 8, 89));
+		addSlot(new ResourceHandlerSlot(itemHandler, itemHandler, 50, 8, 89));
 		for(int i = 0; i < 7; ++i) {
 			for(int j = 0; j < 7; ++j) {
 				addSlot(new EndCrafterRemoveOnlySlot(blockEntity, i*7+j, 44+j*18, 17+i*18));
 			}
 		}
-		addSlot(new RemoveOnlySlot(itemHandler, 49, 206, 71));
+		addSlot(new RemoveOnlySlot(itemHandler, itemHandler, 49, 206, 71));
 		setupPlayerInventory();
 	}
 

@@ -10,8 +10,8 @@ public class PackagedAvaritiaBlocks {
 
 	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("packagedavaritia");
 
-	public static final DeferredBlock<Block> SCULK_CRAFTER = BLOCKS.register("sculk_crafter", SculkCrafterBlock::new);
-	public static final DeferredBlock<Block> NETHER_CRAFTER = BLOCKS.register("nether_crafter", NetherCrafterBlock::new);
-	public static final DeferredBlock<Block> END_CRAFTER = BLOCKS.register("end_crafter", EndCrafterBlock::new);
-	public static final DeferredBlock<Block> EXTREME_CRAFTER = BLOCKS.register("extreme_crafter", ExtremeCrafterBlock::new);
+	public static final DeferredBlock<Block> SCULK_CRAFTER = BLOCKS.registerBlock("sculk_crafter", SculkCrafterBlock::new);
+	public static final DeferredBlock<Block> NETHER_CRAFTER = BLOCKS.registerBlock("nether_crafter", NetherCrafterBlock::new);
+	public static final DeferredBlock<Block> END_CRAFTER = BLOCKS.registerBlock("end_crafter", EndCrafterBlock::new);
+	public static final DeferredBlock<Block> EXTREME_CRAFTER = BLOCKS.registerBlock("extreme_crafter", ExtremeCrafterBlock::new);
 }

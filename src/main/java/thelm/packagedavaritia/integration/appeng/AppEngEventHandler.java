@@ -16,9 +16,9 @@ public class AppEngEventHandler {
 
 	@SubscribeEvent
 	public void onRegisterCapabilities(RegisterCapabilitiesEvent event) {
-		event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, PackagedAvaritiaBlockEntities.SCULK_CRAFTER.get(), (be, v)->AppEngUtil.getAsInWorldGridNodeHost(be));
-		event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, PackagedAvaritiaBlockEntities.NETHER_CRAFTER.get(), (be, v)->AppEngUtil.getAsInWorldGridNodeHost(be));
-		event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, PackagedAvaritiaBlockEntities.END_CRAFTER.get(), (be, v)->AppEngUtil.getAsInWorldGridNodeHost(be));
-		event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, PackagedAvaritiaBlockEntities.EXTREME_CRAFTER.get(), (be, v)->AppEngUtil.getAsInWorldGridNodeHost(be));
+		event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, PackagedAvaritiaBlockEntities.SCULK_CRAFTER.get(), (be, _)->AppEngUtil.getAsInWorldGridNodeHost(be));
+		event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, PackagedAvaritiaBlockEntities.NETHER_CRAFTER.get(), (be, _)->AppEngUtil.getAsInWorldGridNodeHost(be));
+		event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, PackagedAvaritiaBlockEntities.END_CRAFTER.get(), (be, _)->AppEngUtil.getAsInWorldGridNodeHost(be));
+		event.registerBlockEntity(AECapabilities.IN_WORLD_GRID_NODE_HOST, PackagedAvaritiaBlockEntities.EXTREME_CRAFTER.get(), (be, _)->AppEngUtil.getAsInWorldGridNodeHost(be));
 	}
 }

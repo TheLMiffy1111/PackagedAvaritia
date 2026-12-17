@@ -18,7 +18,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.codec.StreamCodec;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import thelm.packagedauto.api.IPackageRecipeInfo;
@@ -29,10 +29,10 @@ import thelm.packagedauto.api.IRecipeSlotsViewWrapper;
 public class EndPackageRecipeType implements IPackageRecipeType {
 
 	public static final EndPackageRecipeType INSTANCE = new EndPackageRecipeType();
-	public static final ResourceLocation NAME = ResourceLocation.parse("packagedavaritia:end");
+	public static final Identifier NAME = Identifier.parse("packagedavaritia:end");
 	public static final IntSet SLOTS;
-	public static final List<ResourceLocation> CATEGORIES = List.of(ResourceLocation.parse("avaritia:end_craft"));
-	public static final List<ResourceLocation> CATEGORIES_EMI = List.of(ResourceLocation.parse("avaritia:end_crafting_table"));
+	public static final List<Identifier> CATEGORIES = List.of(Identifier.parse("avaritia:end_craft"));
+	public static final List<Identifier> CATEGORIES_EMI = List.of(Identifier.parse("avaritia:end_crafting_table"));
 	public static final Vec3i COLOR = new Vec3i(139, 139, 139);
 	public static final Vec3i COLOR_DISABLED = new Vec3i(64, 64, 64);
 
@@ -48,7 +48,7 @@ public class EndPackageRecipeType implements IPackageRecipeType {
 	protected EndPackageRecipeType() {}
 
 	@Override
-	public ResourceLocation getName() {
+	public Identifier getName() {
 		return NAME;
 	}
 
@@ -88,12 +88,12 @@ public class EndPackageRecipeType implements IPackageRecipeType {
 	}
 
 	@Override
-	public List<ResourceLocation> getJEICategories() {
+	public List<Identifier> getJEICategories() {
 		return CATEGORIES;
 	}
 
 	@Override
-	public List<ResourceLocation> getEMICategories() {
+	public List<Identifier> getEMICategories() {
 		return CATEGORIES_EMI;
 	}
 

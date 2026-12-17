@@ -17,7 +17,7 @@ public class PackagedAvaritiaCreativeTabs {
 			"tab", ()->CreativeModeTab.builder().
 			title(Component.translatable("itemGroup.packagedavaritia")).
 			icon(PackagedAvaritiaItems.EXTREME_CRAFTER::toStack).
-			displayItems((parameters, output)->{
+			displayItems((_, output)->{
 				output.accept(PackagedAvaritiaItems.SCULK_CRAFTER);
 				output.accept(PackagedAvaritiaItems.NETHER_CRAFTER);
 				output.accept(PackagedAvaritiaItems.END_CRAFTER);

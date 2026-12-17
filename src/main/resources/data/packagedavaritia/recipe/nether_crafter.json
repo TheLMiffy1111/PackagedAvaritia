@@ -1,13 +1,11 @@
 {
-	"neoforge:conditions": [
-		{
-			"type": "neoforge:not",
-			"value": {
-				"type": "neoforge:mod_loaded",
-				"modid": "ae2"
-			}
+	"neoforge:conditions": [{
+		"type": "neoforge:not",
+		"value": {
+			"type": "neoforge:mod_loaded",
+			"modid": "ae2"
 		}
-	],
+	}],
 	"type": "minecraft:crafting_shaped",
 	"result": {
 		"id": "packagedavaritia:nether_crafter",
@@ -19,20 +17,10 @@
 		"OHO"
 	],
 	"key": {
-		"C": {
-			"item": "packagedauto:package_component"
-		},
-		"T": {
-			"item": "avaritia:nether_crafting_table"
-		},
-		"H": {
-			"item": "minecraft:hopper"
-		},
-		"O": {
-			"tag": "c:obsidians/crying"
-		},
-		"R": {
-			"tag": "c:dusts/redstone"
-		}
+		"C": "packagedauto:package_component",
+		"T": "avaritia:nether_crafting_table",
+		"H": "minecraft:hopper",
+		"O": "#c:obsidians/crying",
+		"R": "#c:dusts/redstone"
 	}
 }
